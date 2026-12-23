@@ -11,7 +11,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     }
 
     // Show the banner even though the app is technically in the foreground.
-    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter, willPresent notification: UNNotification
+    ) async -> UNNotificationPresentationOptions {
         [.banner, .sound]
     }
 
@@ -19,7 +21,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     func scan() async {
         guard CGPreflightScreenCaptureAccess() else {
             CGRequestScreenCaptureAccess()
-            await notify("Screen Recording needed", "Allow QR to Clipboard in System Settings > Privacy & Security > Screen & System Audio Recording, then run it again.")
+            await notify(
+                "Screen Recording needed",
+                "Allow QR to Clipboard in System Settings > Privacy & Security > Screen & System Audio Recording, then run it again."
+            )
             return
         }
 
@@ -56,7 +61,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
 
         NSApp.activate()
         alert.window.level = .floating
-        let index = alert.runModal().rawValue - NSApplication.ModalResponse.alertFirstButtonReturn.rawValue
+        let index =
+            alert.runModal().rawValue - NSApplication.ModalResponse.alertFirstButtonReturn.rawValue
         return codes.indices.contains(index) ? codes[index] : nil
     }
 
@@ -68,12 +74,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
 
     func notify(_ title: String, _ body: String) async {
         let center = UNUserNotificationCenter.current()
-        guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return }
+        guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else {
+            return
+        }
 
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = body
-        try? await center.add(UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil))
+        try? await center.add(
+            UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil))
     }
 }
 

@@ -5,7 +5,8 @@ import Vision
 enum QRScanner {
     /// Screenshots every display at full pixel resolution, main display first.
     static func captureDisplays() async throws -> [CGImage] {
-        let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
+        let content = try await SCShareableContent.excludingDesktopWindows(
+            false, onScreenWindowsOnly: true)
         let mainID = CGMainDisplayID()
         let displays = content.displays.sorted { a, b in
             if (a.displayID == mainID) != (b.displayID == mainID) { return a.displayID == mainID }
@@ -19,7 +20,9 @@ enum QRScanner {
             config.width = Int(filter.contentRect.width * CGFloat(filter.pointPixelScale))
             config.height = Int(filter.contentRect.height * CGFloat(filter.pointPixelScale))
             config.showsCursor = false
-            images.append(try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config))
+            images.append(
+                try await SCScreenshotManager.captureImage(
+                    contentFilter: filter, configuration: config))
         }
         return images
     }
@@ -36,7 +39,9 @@ enum QRScanner {
 
             // Vision's origin is bottom-left, so a higher maxY is closer to the top.
             let found = (request.results ?? []).sorted { a, b in
-                if a.boundingBox.maxY != b.boundingBox.maxY { return a.boundingBox.maxY > b.boundingBox.maxY }
+                if a.boundingBox.maxY != b.boundingBox.maxY {
+                    return a.boundingBox.maxY > b.boundingBox.maxY
+                }
                 return a.boundingBox.minX < b.boundingBox.minX
             }
             for code in found {
