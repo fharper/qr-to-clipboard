@@ -1,0 +1,15 @@
+#!/bin/zsh
+# Builds "QR to Clipboard.app" into the build folder next to this script.
+set -euo pipefail
+cd "${0:A:h}"
+
+APP="build/QR to Clipboard.app"
+rm -rf "$APP"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+
+swiftc -O -o "$APP/Contents/MacOS/QRToClipboard" Sources/*.swift
+cp Info.plist "$APP/Contents/"
+cp AppIcon.icns "$APP/Contents/Resources/"
+codesign --force --sign - "$APP"
+
+echo "Built $PWD/$APP"

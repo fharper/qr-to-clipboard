@@ -1,33 +1,35 @@
-# repository-template
+# QR to Clipboard
 
-The starting point for my new repositories: community files, issue templates, Dependabot, and GitHub Actions that check the code, docs and configuration using the shared configurations in [fharper/gh-configs](https://github.com/fharper/gh-configs).
+A one-shot macOS app: launch it, it scans every display for QR codes and copies what it finds to the clipboard, then quits.
 
-## After creating a repository from it
+## Heads-up
 
-1. Delete the workflows the project doesn't need (see below).
-2. Replace the [license](LICENSE) if the project needs a different one.
-3. If you keep `update-license.yml`, turn on **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. It's off by default and settings aren't copied from a template.
-4. Upload a social preview in **Settings → General → Social preview → Edit**: a PNG, JPG or GIF under 1 MB, ideally 1280×640. It's a setting, so it isn't copied from a template.
-5. Replace this README.
+I didn't write this code, and I haven't reviewed it. It was written entirely by an AI coding agent, to solve one very specific problem in my own setup. It works for me, but that's the only guarantee I can give, so read it before you run it.
 
-## Workflows
+I'm sharing it because it might be useful to someone else, and putting useful things online is still something I care about.
 
-These fail with a message naming the file to delete when the project has none of what they check:
+Since it's built around my own needs, I may not merge pull requests, especially ones that take it in a different direction. Suggestions and issues are still welcome: if something is broken or there's a better way to do it, I'd like to know. And if you need it to work differently, fork it and make it yours.
 
-| Workflow | Checks | Delete when the project has no… |
-| --- | --- | --- |
-| `check-cpp.yml` | C++ with cppcheck, and clang-format when there's a `.clang-format` | C++ (also delete `.tools/cppcheck/` and `.tools/clang-format/`, and their lines in the `pip` entry of `.github/dependabot.yml`) |
-| `check-css.yml` | CSS with stylelint | CSS (also delete `.tools/stylelint/`) |
-| `check-docker.yml` | Dockerfile with hadolint | Dockerfile (also delete `.tools/hadolint/` and its line in the `docker` entry of `.github/dependabot.yml`) |
-| `check-homebrew.yml` | Homebrew casks and formulae with `brew test-bot`, which also installs and uninstalls every cask | Homebrew casks or formulae |
-| `check-json.yml` | JSON syntax | JSON |
-| `check-nodejs.yml` | JavaScript with ESLint and neostandard | `package.json` (also delete `.tools/eslint/`) |
-| `check-plist.yml` | Property list syntax | `.plist` files |
-| `check-shell.yml` | `sh`, `bash`, `dash` and `ksh` scripts with ShellCheck | shell scripts other than zsh (also delete `.tools/shellcheck/` and its line in the `pip` entry of `.github/dependabot.yml`) |
-| `check-svg.yml` | SVG files against SVG 1.1, which needs the XML declaration and SVG 1.1 DOCTYPE | SVG |
-| `check-swift.yml` | Swift with swift-format | Swift (also delete `.tools/swift-format/` and its line in the `docker` entry of `.github/dependabot.yml`) |
-| `check-terraform.yml` | Terraform with TFLint | Terraform |
-| `check-zsh.yml` | zsh scripts with `zsh -n` and ZShellCheck | zsh scripts (also delete `.tools/zshellcheck/` and its line in the `gomod` entry of `.github/dependabot.yml`) |
-| `update-license.yml` | Copyright year in the license | Year in its license |
+## How it works
 
-The other workflows apply to every repository: commit messages, signed commits, tag names (semantic versioning, like `1.2.0`), issue labels and assignment, Markdown, links, spelling and style, YAML, GitHub Actions and GitHub configuration.
+- One QR code: copied right away.
+- Several: a dialog lists them, click the one to copy (Escape cancels).
+- None: nothing is copied.
+
+A notification confirms what was copied, or says nothing was found. Any content is copied, not only URLs (Wi-Fi networks, contacts, plain text).
+
+## Build
+
+```zsh
+./build.sh
+```
+
+The app lands in `build/QR to Clipboard.app`. Requires macOS 14 or later and the Swift toolchain from Xcode.
+
+## Permissions
+
+On first run, macOS asks for Screen & System Audio Recording (System Settings > Privacy & Security) and for notifications. Allow both, then run the app again.
+
+## Trademark
+
+QR Code is a registered trademark of DENSO WAVE INCORPORATED.
