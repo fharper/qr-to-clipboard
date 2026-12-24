@@ -20,6 +20,17 @@ Since it's built around my own needs, I may not merge pull requests, especially 
 
 A notification confirms what was copied, or says nothing was found. Any content is copied, not only URLs (Wi-Fi networks, contacts, plain text).
 
+## Install
+
+```zsh
+brew trust --cask fharper/tap/qr-to-clipboard
+brew install fharper/tap/qr-to-clipboard
+```
+
+QR to Clipboard isn't notarized, so macOS blocks its first launch. To allow it, open System Settings > Privacy & Security and click Open Anyway.
+
+To build it from source instead, see [Build](#build).
+
 ## Build
 
 ```zsh
