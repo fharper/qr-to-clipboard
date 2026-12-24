@@ -7,7 +7,8 @@ APP="build/QR to Clipboard.app"
 rm -rf "${APP:?}"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
-swiftc -O -o "$APP/Contents/MacOS/QRToClipboard" Sources/*.swift
+# Without -target, the app only runs on the macOS that built it, or later
+swiftc -O -target "$(uname -m)-apple-macos14.0" -o "$APP/Contents/MacOS/QRToClipboard" Sources/*.swift
 cp Info.plist "$APP/Contents/"
 cp AppIcon.icns "$APP/Contents/Resources/"
 codesign --force --sign - "$APP"
