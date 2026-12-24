@@ -1,5 +1,7 @@
 # QR to Clipboard
 
+![The QR to Clipboard card: a QR code above the app's notification reading Copied to clipboard, with the link it held](media/social-preview.png)
+
 A one-shot macOS app: launch it, it scans every display for QR codes and copies what it finds to the clipboard, then quits.
 
 ## Heads-up
